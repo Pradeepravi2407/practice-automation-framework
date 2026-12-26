@@ -14,7 +14,14 @@ public class BaseTest {
     // WHY @BeforeClass: runs ONCE before all tests in class -> launch browser once (my project flow)
     @BeforeClass
     public void launchBrowser() {
-        driver = new ChromeDriver(); // HOW: Selenium Manager auto-downloads matching ChromeDriver
+        // WHY headless: Jenkins has no desktop, config Y = browser without window
+        org.openqa.selenium.chrome.ChromeOptions options =
+                new org.openqa.selenium.chrome.ChromeOptions();
+        if ("Y".equalsIgnoreCase(ConfigReader.get("headless"))) {
+            options.addArguments("--headless=new");
+            options.addArguments("--window-size=1920,1080");
+        }
+        driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         // WHY implicit wait: Selenium waits up to 10s for element before failing
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
