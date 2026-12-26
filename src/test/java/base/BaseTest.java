@@ -20,9 +20,13 @@ public class BaseTest {
         if ("Y".equalsIgnoreCase(ConfigReader.get("headless"))) {
             options.addArguments("--headless=new");
             options.addArguments("--window-size=1920,1080");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-gpu");
         }
         driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
+        if (!"Y".equalsIgnoreCase(ConfigReader.get("headless"))) {
+            driver.manage().window().maximize();
+        }
         // WHY implicit wait: Selenium waits up to 10s for element before failing
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
